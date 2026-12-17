@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Corte de pelo",
+    "description": "Corte clásico para hombre o mujer",
+    "duration": 30,
+    "price": 6500,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "id": 2,
+    "name": "Consulta médica general",
+    "description": "Control clínico de rutina",
+    "duration": 30,
+    "price": 12000,
+    "category": "salud",
+    "available": true
+  },
+  {
+    "id": 3,
+    "name": "Sesión de fisioterapia",
+    "description": "Rehabilitación y masajes terapéuticos",
+    "duration": 45,
+    "price": 15000,
+    "category": "salud",
+    "available": false
+  }
+]
