@@ -74,11 +74,18 @@ app.use((req, res) => {
 // 11. Manejador de errores: usa el status del error (400, 404, 500) o 500 por defecto
 app.use((err, req, res, next) => {
   const status = err.status ?? 500;
-  if (status === 500) console.error(err);
-  res.status(status).json({
-    status: "error",
-    message: status === 500 ? "Error interno del servidor" : err.message,
-  });
+  // 11.1 Error 500: lo mostramos completo en la terminal y respondemos
+  //      el mensaje general más el motivo real en "error"
+  if (status === 500) {
+    console.error(err);
+    return res.status(500).json({
+      status: "error",
+      message: "Error interno del servidor",
+      error: err.message,
+    });
+  }
+  // 11.2 Errores del cliente (400, 404): respondemos el mensaje del error
+  res.status(status).json({ status: "error", message: err.message });
 });
 
 // 12. Exportamos la app para que server.js la encienda

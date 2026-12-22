@@ -62,6 +62,15 @@ Manejo de errores del archivo:
 - Si `services.json` no existe, se crea con un array vacío `[]`.
 - Si el archivo no se puede leer o tiene un JSON inválido, la API responde 500 y **no** sobrescribe el archivo, para no perder datos.
 - Si el archivo no se puede guardar, la API responde 500.
+- En los errores 500, la respuesta incluye el campo `error` con el motivo real, y el error completo se muestra en la terminal:
+
+```json
+{
+  "status": "error",
+  "message": "Error interno del servidor",
+  "error": "El archivo services.json no contiene un JSON válido"
+}
+```
 
 ## Instalación
 
@@ -80,8 +89,16 @@ npm install
 
 3. Crear el archivo `.env` copiando la plantilla `.env.example`:
 
+En Windows (PowerShell):
+
 ```
 Copy-Item .env.example .env
+```
+
+En Linux o macOS:
+
+```
+cp .env.example .env
 ```
 
 4. Completar los valores en `.env`:
@@ -161,7 +178,7 @@ Todas las respuestas tienen el mismo formato:
 
 - 400: datos inválidos o id que no es un número entero mayor a 0 (ej: `/api/services/abc`).
 - 404: no existe un servicio con ese id.
-- 500: error al leer o guardar `services.json`.
+- 500: error al leer o guardar `services.json` (el campo `error` indica el motivo).
 
 ### GET /api/services
 
@@ -232,7 +249,9 @@ DELETE http://localhost:8080/api/services/3
 
 ## Prueba de persistencia
 
-1. Crear un servicio con POST.
-2. Detener el servidor con `Ctrl + C` y volver a iniciarlo con `npm run dev`.
-3. Hacer GET a `/api/services`: el servicio creado sigue estando.
-4. Crear otro servicio: recibe un id nuevo, sin repetir los anteriores.
+Después de cada cambio, se detiene el servidor con `Ctrl + C`, se vuelve a iniciar con `npm run dev` y se verifica con Postman que el cambio quedó guardado en `services.json`:
+
+1. POST `/api/services` → crea el servicio con id 4. Después de reiniciar, GET `/api/services/4` lo sigue devolviendo.
+2. PUT `/api/services/4` → cambia el precio. Después de reiniciar, GET `/api/services/4` muestra el precio nuevo.
+3. DELETE `/api/services/4` → elimina el servicio. Después de reiniciar, GET `/api/services/4` responde 404.
+4. POST `/api/services` después de reiniciar → recibe un id nuevo, sin repetir los ids existentes.
